@@ -1,0 +1,18 @@
+[Fri Nov 06 19:36:41 2026] [warn] pid file D:/d11313011/wamp/Apache2/logs/httpd.pid overwritten -- Unclean shutdown of previous Apache run?
+[Fri Nov 06 19:36:41 2026] [notice] Apache/2.2.4 (Win32) PHP/5.2.4 configured -- resuming normal operations
+[Fri Nov 06 19:36:41 2026] [notice] Server built: Jan  9 2007 23:17:20
+[Fri Nov 06 19:36:41 2026] [notice] Parent: Created child process 10404
+[Fri Nov 06 19:36:41 2026] [notice] Child 10404: Child process is running
+[Fri Nov 06 19:36:41 2026] [notice] Child 10404: Acquired the start mutex.
+[Fri Nov 06 19:36:41 2026] [notice] Child 10404: Starting 250 worker threads.
+[Fri Nov 06 19:36:41 2026] [notice] Child 10404: Starting thread to listen on port 80.
+[Fri Nov 06 19:50:38 2026] [notice] Parent: Received shutdown signal -- Shutting down the server.
+[Fri Nov 06 19:50:38 2026] [notice] Child 10404: Exit event signaled. Child process is ending.
+[Fri Nov 06 19:50:39 2026] [notice] Child 10404: Released the start mutex
+[Fri Nov 06 19:50:40 2026] [notice] Child 10404: Waiting for 250 worker threads to exit.
+[Fri Nov 06 19:50:40 2026] [notice] Child 10404: All worker threads have exited.
+[Fri Nov 06 19:50:40 2026] [notice] Child 10404: Child process is exiting
+[Fri Nov 06 19:50:40 2026] [notice] Parent: Child process exited successfully.
+[Fri Nov 06 19:50:40 2026] [notice] Apache/2.2.4 (Win32) PHP/5.2.4 configured -- resuming normal operations
+[Fri Nov 06 19:50:40 2026] [notice] Server built: Jan  9 2007 23:17:20
+[Fri Nov 06 19:50:40 2026] [notice] Parent: Created child process 12976

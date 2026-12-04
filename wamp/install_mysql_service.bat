@@ -1,0 +1,1 @@
+.\mysql\bin\mysqld-nt.exe --install-manual wampmysqld --defaults-file="D:\d11313011\wamp\mysql\my.ini"
