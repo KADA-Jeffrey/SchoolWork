@@ -16,3 +16,8 @@
 [Fri Nov 06 19:50:40 2026] [notice] Apache/2.2.4 (Win32) PHP/5.2.4 configured -- resuming normal operations
 [Fri Nov 06 19:50:40 2026] [notice] Server built: Jan  9 2007 23:17:20
 [Fri Nov 06 19:50:40 2026] [notice] Parent: Created child process 12976
+[Fri Nov 06 19:50:40 2026] [notice] Child 12976: Child process is running
+[Fri Nov 06 19:50:40 2026] [notice] Child 12976: Acquired the start mutex.
+[Fri Nov 06 19:50:40 2026] [notice] Child 12976: Starting 250 worker threads.
+[Fri Nov 06 19:50:40 2026] [notice] Child 12976: Starting thread to listen on port 80.
+[Fri Nov 06 19:51:03 2026] [error] [client 127.0.0.1] File does not exist: D:/d11313011/favicon.ico, referer: http://localhost/
