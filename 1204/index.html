@@ -3,8 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>劉健旭的小天地 D11313011</title>
+  <title>劉健旭的小天地 | D11313011</title>
   <style>
+    :root {
+      --primary: #38bdf8;
+      --secondary: #818cf8;
+      --accent: #f472b6;
+      --bg-1: #090d16;
+      --bg-2: #111827;
+      --card-bg: rgba(17, 25, 40, 0.72);
+      --border: rgba(255, 255, 255, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    body.theme-cyber {
+      --primary: #f43f5e;
+      --secondary: #a855f7;
+      --accent: #22d3ee;
+      --bg-1: #0d0614;
+      --bg-2: #1a0b2e;
+      --card-bg: rgba(26, 11, 46, 0.75);
+      --border: rgba(244, 63, 94, 0.28);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -12,100 +34,198 @@
     }
 
     body {
-      font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+      font-family: "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
-      background-size: 400% 400%;
-      animation: gradientBG 12s ease infinite;
-      color: #f8fafc;
-      overflow: hidden;
+      background: radial-gradient(circle at top left, var(--bg-2), var(--bg-1));
+      color: var(--text-main);
+      overflow-x: hidden;
+      padding: 24px 16px;
+      transition: background 0.5s ease;
     }
 
-    /* 背景緩慢流動動畫 */
-    @keyframes gradientBG {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    /* 背景漂浮光球 */
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.45;
+    /* 動態粒子畫布 */
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
       z-index: 0;
-      animation: float 8s ease-in-out infinite alternate;
-    }
-    .orb-1 {
-      width: 300px;
-      height: 300px;
-      background: #38bdf8;
-      top: 10%;
-      left: 15%;
-    }
-    .orb-2 {
-      width: 350px;
-      height: 350px;
-      background: #818cf8;
-      bottom: 10%;
-      right: 15%;
-      animation-delay: -4s;
+      pointer-events: none;
     }
 
-    @keyframes float {
-      from { transform: translateY(0px) scale(1); }
-      to { transform: translateY(-30px) scale(1.1); }
+    /* 背景光暈 */
+    .glow-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.4;
+      z-index: 0;
+      pointer-events: none;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+    .orb-a {
+      width: 360px;
+      height: 360px;
+      background: var(--primary);
+      top: -60px;
+      left: -60px;
+    }
+    .orb-b {
+      width: 400px;
+      height: 400px;
+      background: var(--secondary);
+      bottom: -80px;
+      right: -80px;
+      animation-delay: -5s;
     }
 
-    /* 主卡片區塊 */
-    .card {
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(40px, -30px) scale(1.12); }
+    }
+
+    /* 主容器卡片 */
+    .container {
       position: relative;
       z-index: 1;
-      width: 90%;
-      max-width: 520px;
-      padding: 48px 36px;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-      text-align: center;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      width: 100%;
+      max-width: 680px;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.65),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.15s ease-out, border-color 0.4s ease;
+      transform-style: preserve-3d;
     }
 
-    .card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 30px 60px -12px rgba(56, 189, 248, 0.25);
+    /* 頂部資訊列 */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .student-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .student-badge:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .theme-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--primary);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* 標題區 */
+    .hero {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2.3rem;
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.3);
+      animation: floatAvatar 4s ease-in-out infinite;
+    }
+
+    @keyframes floatAvatar {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
     }
 
     h1 {
       font-size: 2.2rem;
+      font-weight: 800;
       letter-spacing: 2px;
-      margin-bottom: 16px;
-      background: linear-gradient(to right, #38bdf8, #a5b4fc);
+      background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      animation: shineText 5s linear infinite;
+      margin-bottom: 8px;
     }
 
-    /* 打字機文字區 */
-    .typing-box {
-      font-size: 1.15rem;
-      color: #cbd5e1;
-      min-height: 28px;
-      margin-bottom: 32px;
+    @keyframes shineText {
+      to { background-position: 200% center; }
+    }
+
+    .subtitle-id {
+      font-size: 0.95rem;
+      color: var(--primary);
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+    }
+
+    .typing-wrapper {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      min-height: 26px;
     }
 
     .cursor {
       display: inline-block;
       width: 2px;
       height: 1.1em;
-      background-color: #38bdf8;
+      background: var(--primary);
       vertical-align: middle;
-      margin-left: 4px;
+      margin-left: 3px;
       animation: blink 0.8s infinite;
     }
 
@@ -114,63 +234,730 @@
       50% { opacity: 0; }
     }
 
-    /* 互動按鈕 */
-    .btn {
-      padding: 12px 28px;
+    /* 導覽分頁籤 */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 6px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .tab-btn {
+      padding: 10px 8px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #090d16;
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.35);
+    }
+
+    /* 分頁內容區塊 */
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 區塊一：互動名片與技能標籤 */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .info-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .info-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .info-value {
       font-size: 1rem;
-      font-weight: bold;
-      color: #0f172a;
-      background: linear-gradient(to right, #38bdf8, #818cf8);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .skill-tag {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .skill-tag:hover {
+      background: var(--primary);
+      color: #090d16;
+      transform: scale(1.06);
+    }
+
+    .action-center {
+      text-align: center;
+    }
+
+    .primary-btn {
+      padding: 12px 28px;
       border: none;
       border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #090d16;
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn:hover {
-      transform: scale(1.06);
-      opacity: 0.92;
+    .primary-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.5);
     }
 
-    .btn:active {
+    .primary-btn:active {
       transform: scale(0.97);
     }
 
-    .status-text {
-      margin-top: 20px;
+    .greet-toast {
+      margin-top: 14px;
       font-size: 0.95rem;
-      color: #7dd3fc;
-      min-height: 22px;
-      transition: opacity 0.3s ease;
+      color: var(--accent);
+      min-height: 24px;
+      font-weight: 600;
+    }
+
+    /* 區塊二：即時時鐘與專注計時器 */
+    .clock-card {
+      text-align: center;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .live-clock {
+      font-size: 2.3rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 2px;
+      color: var(--primary);
+    }
+
+    .live-date {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .pomodoro-box {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pomo-time {
+      font-size: 2.6rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin: 10px 0 16px;
+      color: var(--text-main);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .sub-btn {
+      padding: 9px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sub-btn:hover {
+      background: var(--primary);
+      color: #090d16;
+      border-color: var(--primary);
+    }
+
+    /* 區塊三：互動留言板 */
+    .guestbook-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input, select {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    input {
+      flex: 1;
+    }
+
+    .msg-list {
+      max-height: 190px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .msg-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+    }
+
+    .msg-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    /* 區塊四：反應力挑戰小遊戲 */
+    .game-arena {
+      height: 180px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      cursor: pointer;
+      user-select: none;
+      background: rgba(56, 189, 248, 0.14);
+      border: 2px dashed var(--primary);
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .game-arena.waiting {
+      background: rgba(244, 63, 94, 0.22);
+      border-color: #f43f5e;
+    }
+
+    .game-arena.ready {
+      background: rgba(34, 197, 94, 0.32);
+      border-color: #22c55e;
+    }
+
+    .game-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .game-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .best-score {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* 底部版權 */
+    footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 520px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .info-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 1.75rem; }
     }
   </style>
 </head>
 <body>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
+  <canvas id="particle-canvas"></canvas>
+  <div class="glow-orb orb-a"></div>
+  <div class="glow-orb orb-b"></div>
 
-  <main class="card">
-    <h1>劉健旭的小天地</h1>
-    <div class="typing-box">
-      <span id="typing-text"></span><span class="cursor"></span>
+  <main class="container" id="tilt-card">
+    <!-- 頂部狀態與主題切換 -->
+    <div class="top-bar">
+      <div class="student-badge" id="copy-id-btn" title="點擊複製學號">
+        <span class="status-dot"></span>
+        <span>學號：D11313011 📋</span>
+      </div>
+      <button class="theme-btn" id="theme-toggle">🎨 切換霓虹主題</button>
     </div>
-    <button class="btn" id="greet-btn">點我打個招呼 👋</button>
-    <p class="status-text" id="status-text"></p>
+
+    <!-- 個人招牌區 -->
+    <header class="hero">
+      <div class="avatar">🚀</div>
+      <h1>劉健旭的小天地</h1>
+      <div class="subtitle-id">STUDENT ID · D11313011</div>
+      <div class="typing-wrapper">
+        <span id="typing-text"></span><span class="cursor"></span>
+      </div>
+    </header>
+
+    <!-- 互動功能分頁 -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="profile">✨ 關於我</button>
+      <button class="tab-btn" data-tab="tools">⏱️ 專注時鐘</button>
+      <button class="tab-btn" data-tab="guestbook">💬 留言板</button>
+      <button class="tab-btn" data-tab="game">⚡ 反應挑戰</button>
+    </nav>
+
+    <!-- 分頁 1：關於我 -->
+    <section class="tab-panel active" id="panel-profile">
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="info-label">站長姓名</div>
+          <div class="info-value">劉健旭</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">專屬學號</div>
+          <div class="info-value">D11313011</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">目前狀態</div>
+          <div class="info-value">努力學習網頁與程式設計 💻</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">訪客互動次數</div>
+          <div class="info-value" id="click-counter">0 次點擊</div>
+        </div>
+      </div>
+
+      <div class="skills-wrap">
+        <span class="skill-tag" onclick="skillClick('HTML5 & CSS3 網頁設計')"># HTML5 / CSS3</span>
+        <span class="skill-tag" onclick="skillClick('JavaScript 互動特效')"># JavaScript</span>
+        <span class="skill-tag" onclick="skillClick('Git & GitHub 版本控制')"># Git / GitHub</span>
+        <span class="skill-tag" onclick="skillClick('Python AI 應用開發')"># Python & AI</span>
+      </div>
+
+      <div class="action-center">
+        <button class="primary-btn" id="greet-btn">🎉 點擊發送祝福煙火</button>
+        <div class="greet-toast" id="greet-toast">點擊畫面任意處也能產生粒子特效喔！</div>
+      </div>
+    </section>
+
+    <!-- 分頁 2：即時時鐘與番茄鐘 -->
+    <section class="tab-panel" id="panel-tools">
+      <div class="clock-card">
+        <div class="live-clock" id="live-clock">00:00:00</div>
+        <div class="live-date" id="live-date">載入日期中...</div>
+      </div>
+      <div class="pomodoro-box">
+        <div class="info-label">🍅 讀書／寫程式專注倒數（25 分鐘）</div>
+        <div class="pomo-time" id="pomo-display">25:00</div>
+        <div class="btn-group">
+          <button class="sub-btn" id="pomo-start">▶ 開始專注</button>
+          <button class="sub-btn" id="pomo-pause">⏸ 暫停</button>
+          <button class="sub-btn" id="pomo-reset">🔄 重置</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁 3：互動留言板 -->
+    <section class="tab-panel" id="panel-guestbook">
+      <form class="guestbook-form" id="msg-form">
+        <div class="form-row">
+          <input type="text" id="visitor-name" placeholder="你的名字（例如：同學A）" maxlength="15" required>
+          <select id="visitor-mood">
+            <option value="👋 路過打招呼">👋 打招呼</option>
+            <option value="🔥 網站超帥">🔥 超帥的</option>
+            <option value="💯 作業滿分">💯 祝高分</option>
+            <option value="☕ 加油打氣">☕ 加油！</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input type="text" id="visitor-text" placeholder="寫下想對劉健旭（D11313011）說的話..." maxlength="60" required>
+          <button type="submit" class="sub-btn">送出</button>
+        </div>
+      </form>
+      <div class="msg-list" id="msg-list">
+        <div class="msg-item">
+          <div class="msg-header"><span>站長 劉健旭 (D11313011) · 📌 置頂</span><span>剛剛</span></div>
+          <div>歡迎來到我的互動小天地！試著在上面留個言吧 ✨</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁 4：反應力挑戰小遊戲 -->
+    <section class="tab-panel" id="panel-game">
+      <div class="game-arena" id="game-arena">
+        <div class="game-title" id="game-title">⚡ 點擊這裡開始反應力測試</div>
+        <div class="game-sub" id="game-sub">畫面變成「綠色」時，用最快速度點下去！</div>
+      </div>
+      <div class="best-score" id="best-score">🏆 最佳紀錄：尚未挑戰</div>
+    </section>
+
+    <footer>
+      Designed by 劉健旭 (學號：D11313011) · Hosted on GitHub Pages
+    </footer>
   </main>
 
   <script>
-    // 打字機輪播效果
+    /* 1. 動態粒子星空與點擊煙火 */
+    const canvas = document.getElementById("particle-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let mouse = { x: null, y: null };
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    class Particle {
+      constructor(x, y, burst = false) {
+        this.x = x ?? Math.random() * canvas.width;
+        this.y = y ?? Math.random() * canvas.height;
+        this.size = burst ? Math.random() * 4 + 2 : Math.random() * 2 + 1;
+        this.vx = burst ? (Math.random() - 0.5) * 8 : (Math.random() - 0.5) * 0.8;
+        this.vy = burst ? (Math.random() - 0.5) * 8 : (Math.random() - 0.5) * 0.8;
+        this.alpha = 1;
+        this.burst = burst;
+        const colors = ["#38bdf8", "#818cf8", "#f472b6", "#22d3ee"];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.burst) {
+          this.alpha -= 0.025;
+        } else {
+          if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+          if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.alpha);
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 65; i++) particles.push(new Particle());
+
+    function spawnBurst(x, y, count = 18) {
+      for (let i = 0; i < count; i++) {
+        particles.push(new Particle(x, y, true));
+      }
+    }
+
+    window.addEventListener("click", (e) => {
+      spawnBurst(e.clientX, e.clientY, 14);
+    });
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter((p) => !p.burst || p.alpha > 0);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.update();
+        p.draw();
+
+        if (!p.burst && mouse.x !== null) {
+          const dx = p.x - mouse.x;
+          const dy = p.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130) {
+            ctx.strokeStyle = `rgba(56, 189, 248, ${1 - dist / 130})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    /* 2. 3D 卡片微傾斜效果 */
+    const card = document.getElementById("tilt-card");
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(1000px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "perspective(1000px) rotateY(0deg) rotateX(0deg)";
+    });
+
+    /* 3. 打字機效果 */
     const phrases = [
-      "歡迎來到我的個人空間 ✨",
-      "這裡記錄著我的學習與作品 💻",
-      "感謝你的造訪，祝你有美好的一天！"
+      "你好！我是劉健旭（學號 D11313011）👋",
+      "歡迎探索我的個人數位實驗室 ✨",
+      "點選上方分頁，體驗時鐘、留言板與小遊戲 🎮"
     ];
-    let phraseIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
+    let pIdx = 0, cIdx = 0, deleting = false;
     const typingEl = document.getElementById("typing-text");
 
-    function typeLoop() {
-      const current = phrases[phraseIndex];
-      if (isDeleting) {
-        typingEl.textContent = current.substring(
+    function typeEffect() {
+      const text = phrases[pIdx];
+      typingEl.textContent = deleting ? text.slice(0, --cIdx) : text.slice(0, ++cIdx);
+      let delay = deleting ? 45 : 95;
+      if (!deleting && cIdx === text.length) {
+        delay = 1800;
+        deleting = true;
+      } else if (deleting && cIdx === 0) {
+        deleting = false;
+        pIdx = (pIdx + 1) % phrases.length;
+        delay = 350;
+      }
+      setTimeout(typeEffect, delay);
+    }
+    typeEffect();
+
+    /* 4. 複製學號與主題切換 */
+    document.getElementById("copy-id-btn").addEventListener("click", () => {
+      navigator.clipboard?.writeText("D11313011");
+      document.getElementById("greet-toast").textContent = "✅ 已複製學號：D11313011！";
+    });
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      document.body.classList.toggle("theme-cyber");
+    });
+
+    /* 5. 分頁切換 */
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`panel-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    /* 6. 互動計數與祝福煙火 */
+    let clicks = 0;
+    const cheers = [
+      "🎊 謝謝你的互動！祝你天天開心！",
+      "🚀 D11313011 正在努力寫程式中！",
+      "🌟 你的點擊為這個網站注入了能量！",
+      "🔥 歡迎把這個網頁分享給同學看！"
+    ];
+    document.getElementById("greet-btn").addEventListener("click", (e) => {
+      clicks++;
+      document.getElementById("click-counter").textContent = `${clicks} 次點擊`;
+      document.getElementById("greet-toast").textContent = cheers[clicks % cheers.length];
+      spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 35);
+    });
+
+    function skillClick(skillName) {
+      document.getElementById("greet-toast").textContent = `💡 正在學習技能：【${skillName}】`;
+    }
+
+    /* 7. 即時時鐘與番茄鐘 */
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("live-clock").textContent = now.toLocaleTimeString("zh-TW", { hour12: false });
+      document.getElementById("live-date").textContent = now.toLocaleDateString("zh-TW", {
+        year: "numeric", month: "long", day: "numeric", weekday: "long"
+      });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    let pomoSeconds = 25 * 60;
+    let pomoTimer = null;
+    const pomoDisplay = document.getElementById("pomo-display");
+
+    function renderPomo() {
+      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, "0");
+      const s = String(pomoSeconds % 60).padStart(2, "0");
+      pomoDisplay.textContent = `${m}:${s}`;
+    }
+
+    document.getElementById("pomo-start").addEventListener("click", () => {
+      if (pomoTimer) return;
+      pomoTimer = setInterval(() => {
+        if (pomoSeconds > 0) {
+          pomoSeconds--;
+          renderPomo();
+        } else {
+          clearInterval(pomoTimer);
+          pomoTimer = null;
+          alert("🎉 25 分鐘專注完成！起來喝口水休息一下吧！");
+        }
+      }, 1000);
+    });
+
+    document.getElementById("pomo-pause").addEventListener("click", () => {
+      clearInterval(pomoTimer);
+      pomoTimer = null;
+    });
+
+    document.getElementById("pomo-reset").addEventListener("click", () => {
+      clearInterval(pomoTimer);
+      pomoTimer = null;
+      pomoSeconds = 25 * 60;
+      renderPomo();
+    });
+
+    /* 8. 互動留言板 */
+    document.getElementById("msg-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("visitor-name").value.trim();
+      const mood = document.getElementById("visitor-mood").value;
+      const text = document.getElementById("visitor-text").value.trim();
+      if (!name || !text) return;
+
+      const list = document.getElementById("msg-list");
+      const item = document.createElement("div");
+      item.className = "msg-item";
+      const timeStr = new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" });
+      item.innerHTML = `
+        <div class="msg-header"><span>${name} · ${mood}</span><span>${timeStr}</span></div>
+        <div>${text.replace(/</g, "&lt;")}</div>
+      `;
+      list.prepend(item);
+      document.getElementById("visitor-text").value = "";
+    });
+
+    /* 9. 反應力挑戰遊戲 */
+    const arena = document.getElementById("game-arena");
+    const gameTitle = document.getElementById("game-title");
+    const gameSub = document.getElementById("game-sub");
+    const bestScoreEl = document.getElementById("best-score");
+    let gameState = "idle"; // idle | waiting | ready
+    let startTime = 0;
+    let waitTimeout = null;
+    let bestMs = null;
+
+    arena.addEventListener("click", () => {
+      if (gameState === "idle") {
+        gameState = "waiting";
+        arena.className = "game-arena waiting";
+        gameTitle.textContent = "⏳ 預備... 等變成綠色再點！";
+        gameSub.textContent = "不要偷跑喔！";
+        const delay = Math.floor(Math.random() * 2500) + 1200;
+        waitTimeout = setTimeout(() => {
+          gameState = "ready";
+          arena.className = "game-arena ready";
+          gameTitle.textContent = "🟢 快點！現在點擊！";
+          gameSub.textContent = "衝啊！";
+          startTime = performance.now();
+        }, delay);
+      } else if (gameState === "waiting") {
+        clearTimeout(waitTimeout);
+        gameState = "idle";
+        arena.className = "game-arena";
+        gameTitle.textContent = "❌ 太早按了！偷跑不算";
+        gameSub.textContent = "點擊這裡重新挑戰";
+      } else if (gameState === "ready") {
+        const diff = Math.round(performance.now() - startTime);
+        gameState = "idle";
+        arena.className = "game-arena";
+        gameTitle.textContent = `⚡ 你的反應時間：${diff} ms`;
+        gameSub.textContent = diff < 250 ? "神級手速！點擊再玩一次" : "不錯喔！點擊再挑戰更快紀錄";
+        if (bestMs === null || diff < bestMs) {
+          bestMs = diff;
+          bestScoreEl.textContent = `🏆 最佳紀錄：${bestMs} ms`;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
